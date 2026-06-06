@@ -1,0 +1,80 @@
+ agenda = {}
+
+while True:
+    menu = """
+    #### Agenda de Contactos ####
+    1. Agregar contacto.
+    2. Ver contacto.
+    3. Ver todos los contactos.
+    4. Modificar contacto.
+    5. Eliminar contacto.
+    6. Salir.
+    """
+
+    print(menu)
+    opcion = int(input("Elige una opción: "))
+
+    if opcion == 1:
+        nombre = input("Nombre: ")
+        telefono = input("Teléfono: ")
+        agenda[nombre] = telefono
+        print("Contacto agregado correctamente.")
+
+    elif opcion == 2:
+        nombre = input("Ingrese el nombre del contacto: ")
+
+        if nombre in agenda:
+            print("Nombre:", nombre)
+            print("Teléfono:", agenda[nombre])
+        else:
+            print("Error: contacto no encontrado.")
+
+    elif opcion == 3:
+        if len(agenda) == 0:
+            print("La agenda está vacía.")
+        else:
+            print("\n--- Lista de contactos ---")
+            for nombre, telefono in agenda.items():
+                print(f"Nombre: {nombre} - Teléfono: {telefono}")
+
+    elif opcion == 4:
+        nombre = input("Ingrese el nombre del contacto a modificar: ")
+
+        if nombre in agenda:
+            nuevo_telefono = input("Nuevo teléfono: ")
+            agenda[nombre] = nuevo_telefono
+            print("Contacto modificado correctamente.")
+        else:
+            print("Error: contacto no encontrado.")
+
+    elif opcion == 5:
+        nombre = input("Ingrese el nombre del contacto a eliminar: ")
+
+        if nombre in agenda:
+            del agenda[nombre]
+            print("Contacto eliminado correctamente.")
+        else:
+            print("Error: contacto no encontrado.")
+
+    elif opcion == 6:
+        break
+
+    else:
+        print("Opción incorrecta, pruebe nuevamente.")
+
+    input("Presiona ENTER para continuar...")
+
+print("¡Hasta luego!")
+
+elif opcion == 7:
+    letra = input("Ingrese una letra: ").upper()
+
+    encontrados = False
+
+    for nombre, telefono in agenda.items():
+        if nombre.upper().startswith(letra):
+            print(f"Nombre: {nombre} - Teléfono: {telefono}")
+            encontrados = True
+
+    if not encontrados:
+        print("No se encontraron contactos con esa letra.")
